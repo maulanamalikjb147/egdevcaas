@@ -1,0 +1,8 @@
+.page-container {
+  width: 100%;
+  max-width: 700px;
+}
+.page-container h2 {
+  margin-top: 0;
+  color: var(--primary-color, #007bff);
+}

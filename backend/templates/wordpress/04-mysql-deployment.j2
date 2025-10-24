@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-{{ domain_slug }}
+  namespace: wordpress
+spec:
+  selector:
+    matchLabels:
+      app: mysql-{{ domain_slug }}
+  template:
+    metadata:
+      labels:
+        app: mysql-{{ domain_slug }}
+    spec:
+      containers:
+        - image: mysql:8.0
+          name: mysql
+          resources:
+            requests:
+              memory: "{{ memory }}"
+              cpu: "{{ cpu_request }}" # Kita bedakan request dan limit
+            limits:
+              memory: "{{ memory }}"
+              cpu: "{{ cpu_limit }}"
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-pass-{{ domain_slug }}
+                  key: password
+            - name: MYSQL_DATABASE
+              value: wordpress
+          ports:
+            - containerPort: 3306
+          volumeMounts:
+            - name: mysql-persistent-storage-{{ domain_slug }}
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: mysql-persistent-storage-{{ domain_slug }}
+          persistentVolumeClaim:
+            claimName: mysql-pv-claim-{{ domain_slug }}

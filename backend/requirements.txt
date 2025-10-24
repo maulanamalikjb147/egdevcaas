@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+jinja2
+GitPython
+ruamel.yaml
+python-dotenv
+sqlalchemy
+psycopg2-binary
+passlib[argon2]
+python-jose[cryptography]
